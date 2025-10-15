@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talai Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY"></script>
+  <script>
+    let map, marker;
+
+    function initMap() {
+      const startPos = { lat: 13.8199, lng: 100.0443 };
+      map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 15,
+        center: startPos,
+      });
+      marker = new google.maps.Marker({
+        position: startPos,
+        map: map,
+        title: "รถตะลัย",
+      });
+    }
+
+    function simulateMove() {
+      let lat = 13.8199, lng = 100.0443;
+      setInterval(() => {
+        lat += (Math.random() - 0.5) * 0.0005;
+        lng += (Math.random() - 0.5) * 0.0005;
+        marker.setPosition({ lat, lng });
+        map.setCenter({ lat, lng });
+      }, 3000);
+    }
+
+    window.onload = () => {
+      initMap();
+      simulateMove();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js');
+      }
+    };
+  </script>
+  <style>
+    html, body { margin: 0; padding: 0; height: 100%; }
+    #map { width: 100%; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+</body>
+</html>
